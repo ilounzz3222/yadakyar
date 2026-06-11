@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="h-full bg-slate-950 text-slate-100 selection:bg-brand-500 selection:text-white">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>یدک‌یار | هاب تخصصی قطعات خودرو</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for Persian (Vazirmatn) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fff7ed',
+                            100: '#ffedd5',
+                            500: '#f97316', /* energetic racing orange */
+                            600: '#ea580c',
+                            700: '#c2410c',
+                            cyan: '#06b6d4',
+                            emerald: '#10b981',
+                            dark: '#030712'
+                        }
+                    },
+                    boxShadow: {
+                        'neon-orange': '0 0 20px rgba(249, 115, 22, 0.25)',
+                        'neon-cyan': '0 0 20px rgba(6, 182, 212, 0.25)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            scrollbar-width: thin;
+            scrollbar-color: #f97316 #030712;
+            background-image: radial-gradient(circle at 50% 0%, #1e1b4b 0%, #030712 60%);
+        }
+        /* Custom scrollbar styling for Webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030712;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #f97316;
+            border-radius: 20px;
+            border: 2px solid #030712;
+        }
+        
+        /* Interactive Blueprint Hotspot Animation */
+        .hotspot-glow {
+            animation: pulse-glow 2s infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { transform: scale(1); opacity: 0.8; box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.7); }
+            50% { transform: scale(1.1); opacity: 1; box-shadow: 0 0 12px 6px rgba(6, 182, 212, 0); }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen overflow-x-hidden">
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80 shadow-2xl transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Logo & Brand Name -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('shop')">
+                    <div class="bg-gradient-to-tr from-brand-600 via-brand-500 to-cyan-500 p-2.5 rounded-2xl shadow-lg shadow-brand-500/20">
+                        <svg class="w-8 h-8 text-white animate-spin-slow" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="text-2xl font-black tracking-wider bg-gradient-to-r from-white via-slate-200 to-cyan-400 bg-clip-text text-transparent">یدک‌یار</span>
+                        <p class="text-[10px] text-cyan-400 font-mono tracking-widest">NEXT-GEN AUTOMOTIVE HUB</p>
+                    </div>
+                </div>
+
+                <!-- Live Global Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-md mx-8 relative" id="header-search-container">
+                    <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    </div>
+                    <input type="text" id="global-search" oninput="handleSearch(this.value)" placeholder="جستجوی هوشمند بر اساس شماره قطعه، برند یا خودرو..." class="w-full bg-slate-900/60 text-slate-200 placeholder-slate-500 border border-slate-800 rounded-xl py-2 pr-10 pl-4 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent transition-all text-xs">
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="flex items-center gap-3">
+                    <!-- Telephone Contact -->
+                    <a href="tel:02191001234" class="hidden lg:flex items-center gap-2.5 text-slate-300 hover:text-cyan-400 transition-colors">
+                        <div class="text-left">
+                            <span class="block text-[9px] text-slate-500">پشتیبانی و تایید VIN شاسی</span>
+                            <span class="font-bold text-xs tracking-wider">۰۲۱-۹۱۰۰۱۲۳۴</span>
+                        </div>
+                        <span class="bg-slate-900 border border-slate-800 p-2 rounded-xl">
+                            <i class="fa-solid fa-phone text-cyan-400 text-xs"></i>
+                        </span>
+                    </a>
+
+                    <!-- Admin Dashboard Button -->
+                    <button onclick="switchView('admin')" id="admin-nav-btn" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-all">
+                        <i class="fa-solid fa-circle-nodes text-brand-500"></i>
+                        <span class="hidden sm:inline">پنل مدیریت</span>
+                    </button>
+
+                    <!-- Shopping Cart Trigger -->
+                    <button id="cart-nav-btn" onclick="toggleCartDrawer(true)" class="relative bg-slate-900 hover:bg-slate-800 border border-slate-800 p-2.5 rounded-xl transition-all group">
+                        <i class="fa-solid fa-cart-shopping text-sm text-slate-300 group-hover:text-brand-500 transition-colors"></i>
+                        <span id="cart-count-badge" class="absolute -top-1 -left-1 bg-gradient-to-r from-brand-500 to-orange-600 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-lg">0</span>
+                    </button>
+
+                    <!-- Order Tracking -->
+                    <button onclick="openOrderTrackingModal()" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition-all">
+                        <i class="fa-solid fa-route text-cyan-400 animate-pulse"></i>
+                        <span>رهگیری</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN APP WRAPPER: SWITCH BETWEEN SHOP & ADMIN -->
+    <div id="shop-view-container" class="contents">
+        <main class="flex-grow">
+            
+            <!-- Interactive Blueprint / HUD Hero Section -->
+            <section class="relative min-h-[500px] py-12 flex items-center justify-center border-b border-slate-900 overflow-hidden">
+                <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(30,58,138,0.2),transparent_70%)]"></div>
+                <!-- Grid background mesh -->
+                <div class="absolute inset-0 bg-[linear-gradient(to_right,#0f172a_1px,transparent_1px),linear-gradient(to_bottom,#0f172a_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-40"></div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                        
+                        <!-- Left Side: Interactive Exploded-View SVG -->
+                        <div class="lg:col-span-7 flex flex-col justify-center items-center">
+                            <span class="bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 font-mono text-[10px] tracking-widest uppercase px-3 py-1 rounded-full mb-4 animate-pulse">
+                                <i class="fa-solid fa-radar mr-1.5"></i> نقشه تعاملی سیستم شاسی خودرو
+                            </span>
+                            <h2 class="text-xl font-bold text-center text-slate-300 mb-2">برای انتخاب هوشمند دسته‌بندی، روی سنسورهای فعال کلیک کنید</h2>
+                            <p class="text-xs text-slate-500 text-center mb-8">لمس هر کانون نوری، فیلتر کاتالوگ فروش را به آن قطعه تغییر می‌دهد.</p>
+
+                            <!-- Blueprint Canvas -->
+                            <div class="relative w-full max-w-[550px] aspect-[16/9] bg-slate-950/60 border border-cyan-500/10 rounded-3xl p-6 shadow-neon-cyan/5 flex items-center justify-center">
+                                <!-- Styled Cyberpunk grid overlays -->
+                                <div class="absolute inset-4 border border-dashed border-slate-800 rounded-2xl pointer-events-none"></div>
+                                <div class="absolute top-2 left-4 text-[9px] font-mono text-cyan-500/50">SYSTEM_DIAGNOSTIC: ACTIVE</div>
+                                <div class="absolute bottom-2 right-4 text-[9px] font-mono text-brand-500/50">YADAKYAR_HUD_V2.0</div>
+
+                                <!-- Futuristic Car Vector SVG Layout -->
+                                <svg class="w-full h-full text-slate-700/40" viewBox="0 0 800 450" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <!-- Tire Front -->
+                                    <circle cx="210" cy="330" r="50" stroke="#1e293b" stroke-dasharray="8 4" stroke-width="2"/>
+                                    <circle cx="210" cy="330" r="30" stroke="#334155" />
+                                    <!-- Tire Rear -->
+                                    <circle cx="590" cy="330" r="50" stroke="#1e293b" stroke-dasharray="8 4" stroke-width="2"/>
+                                    <circle cx="590" cy="330" r="30" stroke="#334155" />
+                                    <!-- Chassis Underpan -->
+                                    <path d="M 120 300 Q 110 330, 160 330 L 260 330 L 540 330 L 640 330 Q 690 330, 680 300 Z" stroke="#1e293b" stroke-width="2"/>
+                                    <!-- Car Silhouette Blueprint outline -->
+                                    <path d="M 110 280 L 160 280 Q 200 240, 240 230 L 320 220 Q 420 120, 520 120 L 580 120 Q 650 180, 690 230 L 710 280 Q 730 290, 710 300 L 670 300 M 110 280 Q 80 290, 110 300" stroke="rgba(6, 182, 212, 0.25)" stroke-width="2" />
+                                </svg>
+
+                                <!-- HOTSPOT 1: ENGINE (Hood) -->
+                                <div onclick="selectCategory('engine')" class="absolute top-[38%] left-[28%] -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20">
+                                    <div class="w-5 h-5 rounded-full bg-brand-500/20 border-2 border-brand-500 flex items-center justify-center hotspot-glow">
+                                        <div class="w-2 h-2 rounded-full bg-brand-500"></div>
+                                    </div>
+                                    <div class="absolute top-7 -left-12 scale-0 group-hover:scale-100 transition-all bg-slate-900 border border-slate-700 text-[10px] text-white px-2 py-1 rounded shadow-xl whitespace-nowrap">
+                                        <i class="fa-solid fa-gears text-brand-500 mr-1"></i> قطعات موتوری و شمع
+                                    </div>
+                                </div>
+
+                                <!-- HOTSPOT 2: BRAKES & SUSPENSION (Front Wheel) -->
+                                <div onclick="selectCategory('brakes')" class="absolute top-[73%] left-[26%] -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20">
+                                    <div class="w-5 h-5 rounded-full bg-cyan-500/20 border-2 border-cyan-500 flex items-center justify-center hotspot-glow">
+                                        <div class="w-2 h-2 rounded-full bg-cyan-500"></div>
+                                    </div>
+                                    <div class="absolute top-7 -left-12 scale-0 group-hover:scale-100 transition-all bg-slate-900 border border-slate-700 text-[10px] text-white px-2 py-1 rounded shadow-xl whitespace-nowrap">
+                                        <i class="fa-solid fa-circle-notch text-cyan-400 mr-1"></i> دیسک و لنت ترمز
+                                    </div>
+                                </div>
+
+                                <!-- HOTSPOT 3: SUSPENSION & SHOCKS (Rear Axle) -->
+                                <div onclick="selectCategory('suspension')" class="absolute top-[73%] left-[74%] -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20">
+                                    <div class="w-5 h-5 rounded-full bg-purple-500/20 border-2 border-purple-500 flex items-center justify-center hotspot-glow">
+                                        <div class="w-2 h-2 rounded-full bg-purple-500"></div>
+                                    </div>
+                                    <div class="absolute top-7 -left-12 scale-0 group-hover:scale-100 transition-all bg-slate-900 border border-slate-700 text-[10px] text-white px-2 py-1 rounded shadow-xl whitespace-nowrap">
+                                        <i class="fa-solid fa-shuttle-space text-purple-400 mr-1"></i> کمک‌فنر و سیستم تعلیق
+                                    </div>
+                                </div>
+
+                                <!-- HOTSPOT 4: FILTERS & FLUIDS (Cabin Filter) -->
+                                <div onclick="selectCategory('filters')" class="absolute top-[40%] left-[54%] -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20">
+                                    <div class="w-5 h-5 rounded-full bg-yellow-500/20 border-2 border-yellow-500 flex items-center justify-center hotspot-glow">
+                                        <div class="w-2 h-2 rounded-full bg-yellow-500"></div>
+                                    </div>
+                                    <div class="absolute top-7 -left-12 scale-0 group-hover:scale-100 transition-all bg-slate-900 border border-slate-700 text-[10px] text-white px-2 py-1 rounded shadow-xl whitespace-nowrap">
+                                        <i class="fa-solid fa-oil-can text-yellow-400 mr-1"></i> فیلتر و روان‌کننده‌ها
+                                    </div>
+                                </div>
+
+                                <!-- HOTSPOT 5: ELECTRICAL & SENSORS (Dashboard/Battery) -->
+                                <div onclick="selectCategory('electrical')" class="absolute top-[48%] left-[40%] -translate-x-1/2 -translate-y-1/2 cursor-pointer group z-20">
+                                    <div class="w-5 h-5 rounded-full bg-emerald-500/20 border-2 border-emerald-500 flex items-center justify-center hotspot-glow">
+                                        <div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+                                    </div>
+                                    <div class="absolute top-7 -left-12 scale-0 group-hover:scale-100 transition-all bg-slate-900 border border-slate-700 text-[10px] text-white px-2 py-1 rounded shadow-xl whitespace-nowrap">
+                                        <i class="fa-solid fa-bolt text-emerald-400 mr-1"></i> برق، دینام و سنسورها
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Side: Smart Fitment Finder Form Panel -->
+                        <div class="lg:col-span-5 space-y-6">
+                            <div class="space-y-3">
+                                <span class="text-xs font-bold text-brand-500 uppercase tracking-widest block">هسته هوشمند انطباق قطعه</span>
+                                <h1 class="text-3xl sm:text-4xl font-black text-white leading-tight">
+                                    خرید مطمئن با سیستم <br>
+                                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-teal-300 to-brand-500">کنترل شاسی (VIN)</span>
+                                </h1>
+                                <p class="text-xs text-slate-400 leading-relaxed">
+                                    دیگر نگران خرید قطعه اشتباه نباشید. خودروی خود را انتخاب کنید تا هوش مصنوعی انطباقی وب‌سایت، فقط کاتالوگ ۱۰۰٪ تایید شده را نمایان کند.
+                                </p>
+                            </div>
+
+                            <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-6 relative backdrop-blur-md">
+                                <div class="space-y-4">
+                                    <div>
+                                        <label class="block text-[10px] text-slate-400 mb-1.5 font-bold">۱. شرکت سازنده</label>
+                                        <select id="fitment-brand" onchange="updateModelOptions()" class="w-full bg-slate-950 border border-slate-800 text-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-cyan-500 text-xs">
+                                            <option value="">انتخاب شرکت سازنده...</option>
+                                            <option value="irankhodro">ایران خودرو (IKCO)</option>
+                                            <option value="saipa">سایپا (Saipa)</option>
+                                            <option value="toyota">تویوتا (Toyota)</option>
+                                            <option value="hyundai">هیوندای (Hyundai)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="grid grid-cols-2 gap-3">
+                                        <div>
+                                            <label class="block text-[10px] text-slate-400 mb-1.5 font-bold">۲. مدل خودرو</label>
+                                            <select id="fitment-model" disabled class="w-full bg-slate-950 border border-slate-800 text-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-cyan-500 text-xs disabled:opacity-30 disabled:cursor-not-allowed">
+                                                <option value="">انتخاب مدل...</option>
+                                            </select>
+                                        </div>
+                                        <div>
+                                            <label class="block text-[10px] text-slate-400 mb-1.5 font-bold">۳. نوع پیشرانه</label>
+                                            <select id="fitment-engine" disabled class="w-full bg-slate-950 border border-slate-800 text-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-cyan-500 text-xs disabled:opacity-30 disabled:cursor-not-allowed">
+                                                <option value="">نوع موتور...</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="pt-2">
+                                        <button onclick="applyFitmentFilter()" class="w-full bg-gradient-to-r from-brand-600 to-brand-500 hover:from-brand-500 hover:to-brand-600 text-white font-bold py-3 px-4 rounded-xl shadow-lg shadow-brand-500/10 transition-colors flex items-center justify-center gap-2 text-xs">
+                                            <i class="fa-solid fa-microchip"></i>
+                                            <span>اعمال فیلتر انطباق فنی</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- Categories Slider Area -->
+            <section class="py-8 bg-slate-950/80 border-b border-slate-900">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div id="categories-container" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+                        <!-- Rendered dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Shop Catalog Section -->
+            <section class="py-12 bg-slate-950">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    
+                    <!-- Dynamic Filter badges row -->
+                    <div id="filter-badge-row" class="hidden mb-6 flex flex-wrap items-center gap-3 bg-slate-900/40 p-4 rounded-xl border border-slate-800">
+                        <span class="text-xs text-slate-400">جستار فعال:</span>
+                        <span id="active-filter-label" class="bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 px-3 py-1 rounded-lg text-[10px] font-bold flex items-center gap-2">
+                            <span>فیلتر</span>
+                            <button onclick="resetFilters()"><i class="fa-solid fa-times hover:text-white"></i></button>
+                        </span>
+                        <button onclick="resetFilters()" class="text-[10px] text-slate-500 hover:text-slate-300">پاکسازی همگی</button>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                        
+                        <!-- Left filter panel -->
+                        <div class="lg:col-span-3 space-y-6">
+                            <div class="bg-slate-900/40 border border-slate-900 rounded-2xl p-5 sticky top-24 backdrop-blur-md">
+                                <div class="flex items-center justify-between mb-5 pb-3 border-b border-slate-800">
+                                    <span class="font-bold text-xs text-white flex items-center gap-2">
+                                        <i class="fa-solid fa-sliders text-brand-500"></i>
+                                        فیلترهای پیشرفته
+                                    </span>
+                                    <button onclick="resetFilters()" class="text-[10px] text-slate-400 hover:text-brand-500">حذف فیلترها</button>
+                                </div>
+
+                                <!-- Brand Origin Quality -->
+                                <div class="space-y-3">
+                                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">نوع تامین قطعه</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer">
+                                            <input type="checkbox" name="origin" value="original" onchange="filterProducts()" class="rounded border-slate-800 bg-slate-950 text-brand-500 focus:ring-brand-500 h-4 w-4">
+                                            <span>شرکتی اصلی (O.E.M)</span>
+                                        </label>
+                                        <label class="flex items-center gap-2.5 text-xs text-slate-300 cursor-pointer">
+                                            <input type="checkbox" name="origin" value="premium-aftermarket" onchange="filterProducts()" class="rounded border-slate-800 bg-slate-950 text-brand-500 focus:ring-brand-500 h-4 w-4">
+                                            <span>وارداتی درجه یک</span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Price slider -->
+                                <div class="space-y-3 pt-6 mt-6 border-t border-slate-800/60">
+                                    <label class="block text-[10px] font-bold text-slate-400 uppercase tracking-widest">محدوده قیمت</label>
+                                    <div class="space-y-3">
+                                        <input type="range" id="price-range" min="100000" max="10000000" step="100000" value="10000000" oninput="updatePriceLabel(this.value)" class="w-full accent-brand-500">
+                                        <div class="flex justify-between items-center text-[10px] text-slate-400">
+                                            <span>۱۰۰,۰۰۰ تومان</span>
+                                            <span id="price-max-label">تا ۱۰,۰۰۰,۰۰۰ تومان</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Fast shipment -->
+                                <div class="pt-6 mt-6 border-t border-slate-800/60">
+                                    <label class="flex items-center justify-between cursor-pointer">
+                                        <span class="text-xs text-slate-300">تحویل فوری ۳ ساعته (تهران)</span>
+                                        <input type="checkbox" id="fast-shipping" onchange="filterProducts()" class="rounded border-slate-800 bg-slate-950 text-brand-500 focus:ring-brand-500 h-4 w-4">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Grid list -->
+                        <div class="lg:col-span-9 space-y-6">
+                            
+                            <!-- Filter Metadata Header -->
+                            <div class="bg-slate-900/30 border border-slate-850 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                                <p class="text-xs text-slate-400">نمایش <span id="visible-products-count" class="font-bold text-white">0</span> قطعه از <span id="total-products-count" class="font-bold text-slate-400">0</span> محصول منطبق</p>
+                                
+                                <div class="flex items-center gap-3 w-full sm:w-auto">
+                                    <label class="text-[10px] text-slate-500 whitespace-nowrap hidden sm:inline">ترتیب قرارگیری:</label>
+                                    <select id="sort-select" onchange="filterProducts()" class="bg-slate-900 border border-slate-800 text-slate-300 rounded-xl px-3 py-1.5 focus:outline-none focus:ring-1 focus:ring-cyan-500 text-[11px] w-full sm:w-auto">
+                                        <option value="popular">بیشترین محبوبیت</option>
+                                        <option value="price-asc">ارزان‌ترین</option>
+                                        <option value="price-desc">گران‌ترین</option>
+                                        <option value="rating">امتیاز مشتریان</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Grid Cards Container -->
+                            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                                <!-- Rendered dynamically -->
+                            </div>
+
+                            <!-- Empty catalog state -->
+                            <div id="empty-state" class="hidden text-center py-16 bg-slate-900/20 border border-slate-800/80 rounded-2xl">
+                                <div class="bg-slate-900/60 inline-flex p-4 rounded-full text-slate-500 mb-4">
+                                    <i class="fa-solid fa-triangle-exclamation text-3xl"></i>
+                                </div>
+                                <h3 class="text-base font-bold text-white">قطعه‌ای با مشخصات فوق یافت نشد!</h3>
+                                <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">توصیه می‌کنیم فیلترهای اعمال شده را ریست کرده و یا نام متفاوتی را در فیلد سرچ بنویسید.</p>
+                                <button onclick="resetFilters()" class="mt-4 bg-cyan-600 text-white font-bold py-2 px-5 rounded-xl text-xs hover:bg-cyan-500 transition-colors">بازنشانی کاتالوگ</button>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ADMIN DASHBOARD CONTAINER (Initially Hidden) -->
+    <div id="admin-view-container" class="hidden flex-grow bg-slate-950 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-8 pb-4 border-b border-slate-900 gap-4">
+                <div>
+                    <span class="text-[10px] font-bold text-brand-500 uppercase tracking-widest block font-mono">INTERNAL_ADMIN_HUB</span>
+                    <h1 class="text-2xl font-black text-white flex items-center gap-2">
+                        <i class="fa-solid fa-circle-nodes text-brand-500"></i>
+                        داشبورد و مانیتورینگ زنده فروشگاه یدک‌یار
+                    </h1>
+                </div>
+                <button onclick="switchView('shop')" class="bg-cyan-600 hover:bg-cyan-500 text-white font-bold px-5 py-2.5 rounded-xl text-xs transition-all flex items-center gap-2">
+                    <i class="fa-solid fa-chevron-right"></i>
+                    <span>بازگشت به نمای وب‌سایت</span>
+                </button>
+            </div>
+
+            <!-- Stats Rows -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-slate-900/40 border border-slate-850 p-5 rounded-2xl">
+                    <div class="flex justify-between items-center text-slate-500 mb-3 text-xs font-bold">
+                        <span>کل تراکنش‌های مالی</span>
+                        <i class="fa-solid fa-wallet text-emerald-500 text-base"></i>
+                    </div>
+                    <span id="admin-stat-revenue" class="text-xl font-black text-white">۰ تومان</span>
+                    <p class="text-[9px] text-emerald-500 mt-1"><i class="fa-solid fa-caret-up"></i> ۲۴٪ رشد در هفته جاری</p>
+                </div>
+                <div class="bg-slate-900/40 border border-slate-850 p-5 rounded-2xl">
+                    <div class="flex justify-between items-center text-slate-500 mb-3 text-xs font-bold">
+                        <span>سفارشات نیازمند پردازش</span>
+                        <i class="fa-solid fa-truck-ramp-box text-brand-500 text-base"></i>
+                    </div>
+                    <span id="admin-stat-orders" class="text-xl font-black text-white">۰ سفارش</span>
+                    <p class="text-[9px] text-slate-500 mt-1">اتصال به وب‌سوکت زنده</p>
+                </div>
+                <div class="bg-slate-900/40 border border-slate-850 p-5 rounded-2xl">
+                    <div class="flex justify-between items-center text-slate-500 mb-3 text-xs font-bold">
+                        <span>تعداد اقلام کاتالوگ</span>
+                        <i class="fa-solid fa-gears text-cyan-400 text-base"></i>
+                    </div>
+                    <span id="admin-stat-items" class="text-xl font-black text-white">۰ کالا</span>
+                    <p class="text-[9px] text-cyan-500 mt-1">۴ برند داخلی / ۴ برند خارجی</p>
+                </div>
+                <div class="bg-slate-900/40 border border-slate-850 p-5 rounded-2xl">
+                    <div class="flex justify-between items-center text-slate-500 mb-3 text-xs font-bold">
+                        <span>کاربران برخط پلتفرم</span>
+                        <i class="fa-solid fa-users text-purple-400 text-base"></i>
+                    </div>
+                    <span class="text-xl font-black text-white">۱۲۸ کاربر</span>
+                    <p class="text-[9px] text-purple-500 mt-1"><i class="fa-solid fa-circle text-[6px] animate-pulse"></i> ۴ کاربر فعال در سبد خرید</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                
+                <!-- Quick Product Form -->
+                <div class="lg:col-span-4 space-y-6">
+                    <div class="bg-slate-900/40 border border-slate-850 rounded-2xl p-6">
+                        <h3 class="font-bold text-white text-sm mb-4 flex items-center gap-1.5"><i class="fa-solid fa-plus-circle text-brand-500"></i> بارگذاری قطعه فنی جدید</h3>
+                        
+                        <form onsubmit="handleAdminAddProduct(event)" class="space-y-4 text-xs">
+                            <div>
+                                <label class="block text-slate-400 mb-1">عنوان فنی قطعه</label>
+                                <input type="text" id="admin-p-name" required placeholder="مثال: دیسک چرخ جلو برمبو پژو" class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-cyan-500">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-slate-400 mb-1">شماره فنی (SKU)</label>
+                                    <input type="text" id="admin-p-sku" required placeholder="BR-206-FRONT" class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-cyan-500 text-center font-mono">
+                                </div>
+                                <div>
+                                    <label class="block text-slate-400 mb-1">کمپانی سازنده</label>
+                                    <input type="text" id="admin-p-brand" required placeholder="برمبو ایتالیا" class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-cyan-500">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-slate-400 mb-1">دسته‌بندی</label>
+                                    <select id="admin-p-cat" class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-xl px-2 py-2.5 focus:outline-none">
+                                        <option value="engine">قطعات موتوری</option>
+                                        <option value="brakes">سیستم ترمز</option>
+                                        <option value="suspension">سیستم تعلیق</option>
+                                        <option value="electrical">برق و سنسور</option>
+                                        <option value="filters">فیلتر و روغن</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-slate-400 mb-1">قیمت نهایی (تومان)</label>
+                                    <input type="number" id="admin-p-price" required placeholder="2950000" class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-1 focus:ring-cyan-500 text-center">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-slate-400 mb-1">انطباق خودرویی</label>
+                                    <select id="admin-p-comp-brand" class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-xl px-2 py-2.5 focus:outline-none">
+                                        <option value="irankhodro">ایران خودرو</option>
+                                        <option value="saipa">سایپا</option>
+                                        <option value="toyota">تویوتا</option>
+                                        <option value="hyundai">هیوندای</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-slate-400 mb-1">نوع عرضه</label>
+                                    <select id="admin-p-origin" class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-xl px-2 py-2.5 focus:outline-none">
+                                        <option value="original">جنیون پارت اصلی</option>
+                                        <option value="premium-aftermarket">وارداتی گرید A</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="pt-2">
+                                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl transition-colors">
+                                    تایید و افزودن به انبار مرکزی
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Admin Orders Table -->
+                <div class="lg:col-span-8">
+                    <div class="bg-slate-900/40 border border-slate-850 rounded-2xl p-6 overflow-hidden">
+                        <div class="flex items-center justify-between mb-5">
+                            <h3 class="font-bold text-white text-sm flex items-center gap-1.5"><i class="fa-solid fa-list-check text-brand-500"></i> مانیتورینگ سفارشات شتابی</h3>
+                            <span class="text-[9px] text-slate-500 font-mono">CONNECTION: OK</span>
+                        </div>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-right border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-800 text-[9px] text-slate-500 uppercase tracking-wider">
+                                        <th class="pb-3 pr-2">کد فاکتور</th>
+                                        <th class="pb-3">اطلاعات خریدار</th>
+                                        <th class="pb-3">قطعات سفارشی</th>
+                                        <th class="pb-3">مبلغ کل</th>
+                                        <th class="pb-3">وضعیت ارسال</th>
+                                        <th class="pb-3 text-center">تغییر وضعیت</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-orders-tbody" class="text-xs text-slate-300 divide-y divide-slate-800/40">
+                                    <!-- Populated dynamically -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MOCK SHAPARAK BANK GATEWAY INTERFACE (Full Screen overlay) -->
+    <div id="bank-gateway-container" class="fixed inset-0 z-[100] bg-[#f4f4f4] text-[#333] font-sans overflow-y-auto hidden" dir="rtl">
+        <div class="max-w-4xl mx-auto my-6 bg-white rounded-xl shadow-2xl overflow-hidden border border-gray-200">
+            <!-- Header containing standard shaparak design -->
+            <div class="bg-[#1f305e] text-white p-4 flex flex-col sm:flex-row items-center justify-between border-b-4 border-yellow-500">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white p-1 rounded-lg">
+                        <img src="https://img.icons8.com/?size=48&id=rEID6288iS1S&format=png" alt="Shaparak Logo" class="h-10 w-10 object-contain" onerror="this.src='https://placehold.co/40x40?text=Bank'">
+                    </div>
+                    <div>
+                        <h2 class="text-base font-bold">درگاه پرداخت اینترنتی بانک سامان</h2>
+                        <p class="text-[10px] text-gray-300">پرداخت امن کارت‌های عضو شتاب - تحت نظارت مستقیم شاپرک</p>
+                    </div>
+                </div>
+                <div class="text-left mt-3 sm:mt-0 text-xs">
+                    <span class="block text-[10px] text-gray-400">آدرس اینترنتی رسمی پذیرنده:</span>
+                    <span class="font-mono text-emerald-400 font-bold">https://sep.shaparak.ir/payment</span>
+                </div>
+            </div>
+
+            <!-- Main bank simulator grid -->
+            <div class="p-6 grid grid-cols-1 md:grid-cols-12 gap-8">
+                
+                <!-- Card input details (Right side) -->
+                <div class="md:col-span-7 space-y-5">
+                    <div class="border-b border-gray-200 pb-3">
+                        <h3 class="font-bold text-[#1f305e] text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-credit-card"></i>
+                            اطلاعات کارت شتابی خود را وارد کنید
+                        </h3>
+                    </div>
+
+                    <div class="space-y-4 text-xs">
+                        <!-- Card number -->
+                        <div>
+                            <label class="block text-gray-600 mb-1.5 font-bold">شماره کارت (۱۶ رقمی)</label>
+                            <div class="relative">
+                                <input type="text" id="bank-card" placeholder="6037-9919-XXXX-XXXX" maxlength="19" oninput="formatCardNumber(this)" class="w-full border border-gray-300 rounded-lg py-2.5 px-3 text-left font-mono text-sm font-bold focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <span class="absolute left-3 inset-y-0 flex items-center text-gray-400"><i class="fa-solid fa-credit-card"></i></span>
+                            </div>
+                        </div>
+
+                        <!-- CVV2 and Expiry -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-gray-600 mb-1.5 font-bold">کد امنیتی CVV2</label>
+                                <input type="password" id="bank-cvv" maxlength="4" placeholder="***" class="w-full border border-gray-300 rounded-lg py-2.5 px-3 text-center font-mono text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-gray-600 mb-1.5 font-bold">تاریخ انقضا</label>
+                                <div class="flex gap-2 items-center">
+                                    <input type="text" id="bank-exp-month" maxlength="2" placeholder="ماه" class="w-1/2 border border-gray-300 rounded-lg py-2.5 px-3 text-center font-mono focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                    <span class="text-gray-400">/</span>
+                                    <input type="text" id="bank-exp-year" maxlength="2" placeholder="سال" class="w-1/2 border border-gray-300 rounded-lg py-2.5 px-3 text-center font-mono focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pin2 / Dynamic Pin -->
+                        <div>
+                            <label class="block text-gray-600 mb-1.5 font-bold">رمز دوم / رمز پویا</label>
+                            <div class="flex gap-2">
+                                <input type="password" id="bank-pin" maxlength="8" placeholder="رمز دوم کارت" class="flex-1 border border-gray-300 rounded-lg py-2.5 px-3 text-center font-mono text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <button type="button" onclick="requestDynamicPin()" class="bg-gray-200 hover:bg-gray-300 text-gray-700 font-bold px-4 rounded-lg border border-gray-300 transition-colors">
+                                    دریافت رمز پویا
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Security Captcha code -->
+                        <div>
+                            <label class="block text-gray-600 mb-1.5 font-bold">کد امنیتی تصویری</label>
+                            <div class="flex gap-3 items-center">
+                                <input type="text" id="bank-captcha" placeholder="کد مقابل را بنویسید" class="flex-1 border border-gray-300 rounded-lg py-2.5 px-3 text-center text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                <div class="bg-gray-100 border border-gray-300 py-2 px-4 rounded-lg font-mono font-bold tracking-widest text-base select-none text-gray-700" id="captcha-box">
+                                    4892
+                                </div>
+                                <button type="button" onclick="refreshCaptcha()" class="text-blue-600 p-2 text-sm"><i class="fa-solid fa-arrows-rotate"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Payment Actions -->
+                    <div class="grid grid-cols-2 gap-4 pt-4 border-t border-gray-100">
+                        <button onclick="executeGatewayPayment()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-lg shadow transition-colors text-xs">
+                            پرداخت فاکتور
+                        </button>
+                        <button onclick="cancelGatewayPayment()" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-lg shadow transition-colors text-xs">
+                            انصراف و بازگشت
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Invoice Details Sidebar (Left side) -->
+                <div class="md:col-span-5 bg-gray-50 p-5 rounded-xl border border-gray-200 flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <h4 class="font-bold text-gray-700 text-xs border-b border-gray-200 pb-2">اطلاعات فاکتور خرید</h4>
+                        
+                        <div class="space-y-3 text-xs">
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">پذیرنده کالا:</span>
+                                <span class="font-bold text-gray-800">فروشگاه هاب تخصصی یدک‌یار</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">شماره ترمینال:</span>
+                                <span class="font-mono text-gray-800">91823021</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-500">مبلغ قابل پرداخت نهایی:</span>
+                                <span id="gateway-amount" class="font-black text-emerald-600 text-xs">0 تومان</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-yellow-50 border border-yellow-200 p-3.5 rounded-lg text-[9px] text-yellow-800 leading-relaxed mt-6">
+                        <i class="fa-solid fa-triangle-exclamation text-yellow-600 text-xs mb-1 block"></i>
+                        <strong>راهنمای ایمنی:</strong> این یک درگاه شبیه‌ساز امنِ آموزشی به سفارش کارفرما می‌باشد. اطلاعات کارت شبیه‌سازی شده را بنویسید.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE-OVER CART DRAWER -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
+        <div class="absolute inset-0 overflow-hidden">
+            <div onclick="toggleCartDrawer(false)" class="absolute inset-0 bg-slate-950/80 transition-opacity backdrop-blur-sm"></div>
+
+            <div class="pointer-events-none fixed inset-y-0 left-0 flex max-w-full pr-0 pl-10">
+                <div class="pointer-events-auto w-screen max-w-md">
+                    <div class="flex h-full flex-col bg-slate-900 shadow-2xl border-r border-slate-800">
+                        <div class="flex-1 overflow-y-auto py-6 px-4 sm:px-6">
+                            <div class="flex items-start justify-between">
+                                <h2 class="text-base font-bold text-white" id="slide-over-title">سبد خرید شما</h2>
+                                <button onclick="toggleCartDrawer(false)" class="text-slate-400 hover:text-slate-100 p-2">
+                                    <i class="fa-solid fa-xmark text-xl"></i>
+                                </button>
+                            </div>
+
+                            <div class="mt-8">
+                                <div id="cart-items-container" class="space-y-4">
+                                    <!-- Cart items rendered here -->
+                                </div>
+                                <div id="cart-empty-message" class="hidden text-center py-12">
+                                    <div class="text-slate-600 mb-4"><i class="fa-solid fa-basket-shopping text-4xl"></i></div>
+                                    <p class="text-xs text-slate-400">سبد خرید شما در حال حاضر خالی است.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cart Footer Summary and Checkout Action -->
+                        <div class="border-t border-slate-800 py-6 px-4 sm:px-6 bg-slate-950/50">
+                            <div class="flex justify-between text-xs font-bold text-white">
+                                <span>مجموع کل قطعات:</span>
+                                <span id="cart-total-price">۰ تومان</span>
+                            </div>
+                            <p class="mt-1 text-[10px] text-slate-400">هزینه نهایی شامل بسته‌بندی ایمن و ارسال فوری است.</p>
+                            
+                            <!-- Promo code form -->
+                            <div class="mt-4 flex gap-2">
+                                <input type="text" id="promo-code" placeholder="کد تخفیف (مثال: YADAK10)" class="flex-1 bg-slate-800 border border-slate-700 rounded-xl px-3 py-1.5 text-[10px] text-white focus:outline-none focus:ring-1 focus:ring-brand-500">
+                                <button onclick="applyPromoCode()" class="bg-slate-700 hover:bg-slate-600 text-white px-3 py-1.5 rounded-xl text-[10px] font-bold transition-all">اعمال</button>
+                            </div>
+                            <div id="promo-success-msg" class="text-emerald-500 text-[10px] mt-1.5 hidden"><i class="fa-solid fa-circle-check"></i> تخفیف ۱۰٪ با موفقیت اعمال شد.</div>
+
+                            <div class="mt-6">
+                                <button onclick="openCheckoutModal()" class="w-full flex items-center justify-center rounded-xl border border-transparent bg-brand-500 hover:bg-brand-600 px-6 py-3.5 text-xs font-bold text-white shadow-lg shadow-brand-500/10 transition-colors">
+                                    تکمیل نهایی خرید و پرداخت
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCT QUICK VIEW MODAL -->
+    <div id="quickview-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div onclick="closeQuickViewModal()" class="fixed inset-0 bg-slate-950/80 transition-opacity backdrop-blur-sm"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+            <div class="inline-block align-bottom bg-slate-900 border border-slate-800 rounded-2xl text-right overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-2xl sm:w-full">
+                <!-- Modal header bar -->
+                <div class="bg-slate-950/50 p-4 border-b border-slate-800 flex justify-between items-center">
+                    <span class="text-xs font-bold text-brand-500 flex items-center gap-1.5">
+                        <i class="fa-solid fa-gears"></i> جزئیات و مشخصات فنی قطعه
+                    </span>
+                    <button onclick="closeQuickViewModal()" class="text-slate-400 hover:text-slate-100 p-1.5 rounded-lg hover:bg-slate-800">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Modal Inner Detail Layout -->
+                <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6" id="modal-product-detail">
+                    <!-- Dynamic details -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKOUT STEP-BY-STEP MODAL -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div onclick="closeCheckoutModal()" class="fixed inset-0 bg-slate-950/80 transition-opacity backdrop-blur-sm"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+            <div class="inline-block align-bottom bg-slate-900 border border-slate-800 rounded-2xl text-right overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+                <div class="bg-slate-950/50 p-5 border-b border-slate-800 flex justify-between items-center">
+                    <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-credit-card text-brand-500"></i>
+                        نهایی‌سازی سفارش و آدرس تحویل
+                    </h3>
+                    <button onclick="closeCheckoutModal()" class="text-slate-400 hover:text-white">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <form onsubmit="handleCheckoutSubmit(event)" class="p-6 space-y-4">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">نام و نام خانوادگی تحویل‌گیرنده</label>
+                        <input type="text" id="checkout-fullname" required placeholder="مثال: علی رضایی" class="w-full bg-slate-800 border border-slate-700 text-slate-100 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">شماره تماس همراه</label>
+                            <input type="tel" id="checkout-phone" required placeholder="مثال: 09123456789" class="w-full bg-slate-800 border border-slate-700 text-slate-100 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs text-center">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-1">استان / شهر</label>
+                            <input type="text" id="checkout-city" required placeholder="تهران" class="w-full bg-slate-800 border border-slate-700 text-slate-100 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">آدرس کامل پستی</label>
+                        <textarea id="checkout-address" required rows="2" placeholder="خیابان، کوچه، پلاک، واحد..." class="w-full bg-slate-800 border border-slate-700 text-slate-100 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1">روش ارسال</label>
+                        <select id="checkout-shipping" class="w-full bg-slate-800 border border-slate-700 text-slate-100 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500 text-xs">
+                            <option value="express">پیک موتوری ویژه (تحویل ۳ ساعته در تهران) - ۶۰,۰۰۰ تومان</option>
+                            <option value="post">پست پیشتاز (۳ تا ۵ روز کاری) - ۳۵,۰۰۰ تومان</option>
+                            <option value="tipax">تیپاکس (پرداخت پس کرایه درب منزل)</option>
+                        </select>
+                    </div>
+
+                    <div class="border-t border-slate-800 pt-4 mt-6">
+                        <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 px-4 rounded-xl shadow-lg shadow-brand-500/10 transition-colors flex items-center justify-center gap-2 text-xs">
+                            <i class="fa-solid fa-credit-card"></i>
+                            <span>انتقال به درگاه پرداخت بانکی</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS ORDER MODAL -->
+    <div id="success-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div onclick="closeSuccessModal()" class="fixed inset-0 bg-slate-950/80 transition-opacity backdrop-blur-sm"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+            <div class="inline-block align-bottom bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-md sm:w-full">
+                <div class="bg-emerald-500/10 inline-flex p-4 rounded-full text-emerald-500 text-4xl mb-4 border border-emerald-500/20">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <h3 class="text-base font-black text-white">پرداخت و ثبت سفارش موفقیت‌آمیز بود!</h3>
+                <p class="text-xs text-slate-400 mt-2">سفارش شما ثبت شد و به بخش آماده‌سازی انبار ارسال گردید.</p>
+                
+                <div class="bg-slate-950/50 p-4 rounded-xl border border-slate-800 my-6 text-xs text-right space-y-2">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">شماره سفارش (کد پیگیری):</span>
+                        <span id="success-order-id" class="font-bold text-white tracking-wider">YY-9821</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">مدت زمان ارسال تقریبی:</span>
+                        <span class="font-semibold text-brand-400">تا ۴ ساعت آینده</span>
+                    </div>
+                </div>
+
+                <button onclick="closeSuccessModal()" class="w-full bg-brand-500 text-white font-bold py-3 px-4 rounded-xl hover:bg-brand-600 transition-colors text-xs">
+                    بستن پنجره و ادامه خرید
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORDER TRACKING MODAL -->
+    <div id="tracking-modal" class="fixed inset-0 z-50 overflow-y-auto hidden" role="dialog" aria-modal="true">
+        <div class="flex items-end justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div onclick="closeOrderTrackingModal()" class="fixed inset-0 bg-slate-950/80 transition-opacity backdrop-blur-sm"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+
+            <div class="inline-block align-bottom bg-slate-900 border border-slate-800 rounded-2xl p-6 text-right overflow-hidden shadow-2xl transform transition-all sm:my-8 sm:align-middle sm:max-w-md sm:w-full">
+                <div class="flex justify-between items-center pb-4 border-b border-slate-800">
+                    <h3 class="text-xs font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-location-crosshairs text-brand-500"></i>
+                        سامانه پیگیری لحظه‌ای سفارش
+                    </h3>
+                    <button onclick="closeOrderTrackingModal()" class="text-slate-400 hover:text-white">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="py-4 space-y-4">
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-1.5">کد سفارش خود را وارد کنید</label>
+                        <div class="flex gap-2">
+                            <input type="text" id="track-order-input" placeholder="مثال: YY-9821" class="flex-1 bg-slate-800 border border-slate-700 text-slate-100 rounded-xl px-3 py-2 text-center text-xs focus:outline-none focus:ring-2 focus:ring-brand-500 font-bold">
+                            <button onclick="trackOrder()" class="bg-brand-500 hover:bg-brand-600 text-white font-bold px-4 rounded-xl text-xs transition-colors">رهگیری</button>
+                        </div>
+                    </div>
+
+                    <!-- Custom dynamic tracking status widget -->
+                    <div id="tracking-result" class="hidden bg-slate-950/50 p-4 rounded-xl border border-slate-800 space-y-4">
+                        <div class="flex justify-between text-[11px] pb-2 border-b border-slate-800/60">
+                            <span class="text-slate-400">وضعیت کنونی:</span>
+                            <span id="tracking-status-text" class="text-brand-500 font-bold">بسته‌بندی و آماده ارسال</span>
+                        </div>
+                        <div class="relative pl-6 space-y-6 before:absolute before:right-2 before:top-1.5 before:bottom-1.5 before:w-0.5 before:bg-brand-600/30">
+                            <div class="relative pr-6 flex items-start gap-2.5">
+                                <span class="absolute right-0 top-1 w-4.5 h-4.5 bg-slate-900 border-2 border-slate-600 rounded-full flex items-center justify-center text-[8px] text-slate-400">
+                                    <i class="fa-solid fa-check"></i>
+                                </span>
+                                <div>
+                                    <span class="block text-xs text-slate-400">ثبت اولیه فاکتور</span>
+                                    <span class="block text-[10px] text-slate-500">امروز - ۱۲:۳۰</span>
+                                </div>
+                            </div>
+                            <div class="relative pr-6 flex items-start gap-2.5">
+                                <span class="absolute right-0 top-1 w-4.5 h-4.5 bg-brand-500/10 border-2 border-brand-500 rounded-full flex items-center justify-center text-[8px] text-brand-500">
+                                    <i class="fa-solid fa-clock animate-pulse"></i>
+                                </span>
+                                <div>
+                                    <span class="block text-xs text-white font-bold" id="tracking-step-2">تایید کارشناس فنی و بسته‌بندی</span>
+                                    <span class="block text-[10px] text-slate-400">امروز - ۱۳:۱۵</span>
+                                </div>
+                            </div>
+                            <div class="relative pr-6 flex items-start opacity-50">
+                                <span class="absolute right-0 top-1 w-4.5 h-4.5 bg-slate-900 border-2 border-slate-700 rounded-full flex items-center justify-center text-[8px]"></span>
+                                <div>
+                                    <span class="block text-xs text-slate-400">تحویل به پیک/باربری</span>
+                                    <span class="block text-[10px] text-slate-500">در انتظار...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI SUPPORT COPILOT SIDE DRAWER CHAT -->
+    <!-- Floating Trigger -->
+    <div class="fixed bottom-6 right-6 z-50">
+        <button onclick="toggleSupportChat()" class="bg-gradient-to-r from-brand-500 to-amber-500 text-white p-4 rounded-full shadow-2xl hover:scale-105 transition-all flex items-center justify-center border border-white/20 relative">
+            <i id="chat-icon-active" class="fa-solid fa-comments text-xl"></i>
+            <i id="chat-icon-close" class="fa-solid fa-xmark text-xl hidden"></i>
+            <span class="absolute -top-1 -left-1 flex h-3 w-3">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+            </span>
+        </button>
+
+        <!-- Fixed Chat Window (Aligned correctly above the button with proper z-index and spacing) -->
+        <div id="chat-window" class="hidden fixed bottom-24 right-6 w-[340px] sm:w-[380px] h-[480px] bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col z-50">
+            <!-- Chat Header -->
+            <div class="bg-slate-950 p-4 border-b border-slate-800 flex justify-between items-center">
+                <div class="flex items-center gap-2">
+                    <div class="bg-cyan-500/10 p-2 rounded-lg text-xs text-cyan-400">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div>
+                        <span class="block font-bold text-xs text-white">دستیار فنی هوشمند یدک‌یار</span>
+                        <span class="block text-[9px] text-emerald-400"><i class="fa-solid fa-circle text-[6px] animate-pulse"></i> پاسخگویی هوشمند زنده</span>
+                    </div>
+                </div>
+                <button onclick="toggleSupportChat()" class="text-slate-400 hover:text-slate-200">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Chat Content Body -->
+            <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3 scrollbar-none bg-slate-950/40">
+                <div class="bg-slate-800/80 border border-slate-850 text-slate-200 p-3 rounded-2xl rounded-tr-none max-w-[85%] text-[11px] leading-relaxed">
+                    سلام! من دستیار اختصاصی شما هستم. شماره شاسی (VIN) یا نام خودرو خودتان را بنویسید تا لیست تمام قطعات سازگار و موجود را برایتان نمایش دهم.
+                </div>
+            </div>
+
+            <!-- Dynamic Chat Input Footer -->
+            <div class="p-3 bg-slate-900 border-t border-slate-800/80 flex gap-2">
+                <input type="text" id="chat-input" onkeypress="handleChatKey(event)" placeholder="شماره فنی، نام شاسی یا مدل خودرو را بپرسید..." class="flex-1 bg-slate-950 border border-slate-800 text-slate-100 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-cyan-500">
+                <button onclick="sendChatMessage()" class="bg-cyan-600 hover:bg-cyan-500 text-white p-2.5 rounded-xl text-xs transition-colors"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-900 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-12">
+            
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <div class="bg-gradient-to-tr from-brand-600 to-cyan-500 p-2 rounded-lg">
+                        <i class="fa-solid fa-cube text-white"></i>
+                    </div>
+                    <span class="text-lg font-bold text-white">یدک‌یار</span>
+                </div>
+                <p class="text-xs leading-relaxed">بزرگترین فروشگاه اینترنتی زنجیره‌ای لوازم یدکی و قطعات مصرفی خودرو با کادر فنی مجرب و سیستم پیشرفته کنترل اصالت کالا.</p>
+                <div class="flex gap-4 pt-2">
+                    <a href="#" class="bg-slate-900 hover:bg-slate-800 p-2 rounded-xl text-slate-300 hover:text-brand-500 transition-colors"><i class="fa-brands fa-instagram text-lg"></i></a>
+                    <a href="#" class="bg-slate-900 hover:bg-slate-800 p-2 rounded-xl text-slate-300 hover:text-brand-500 transition-colors"><i class="fa-brands fa-telegram text-lg"></i></a>
+                    <a href="#" class="bg-slate-900 hover:bg-slate-800 p-2 rounded-xl text-slate-300 hover:text-brand-500 transition-colors"><i class="fa-brands fa-whatsapp text-lg"></i></a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-4 border-r-2 border-brand-500 pr-2">دسترسی سریع</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#" class="hover:text-white transition-colors">قوانین و ضمانت بازگشت کالا</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">روش‌های پرداخت و امنیت خرید</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">سوالات متداول کاربران</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">درباره فروشگاه لوازم یدکی</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold mb-4 border-r-2 border-brand-500 pr-2">پرفروش‌ترین قطعات</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#" class="hover:text-white transition-colors">لنت ترمز خودروهای داخلی</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">شمع موتور آلمانی و ژاپنی</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">کمک‌فنر جلو و دیسک چرخ</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">روغن موتور و فیلترهای اورجینال</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <h4 class="text-white font-bold mb-4 border-r-2 border-brand-500 pr-2">تماس با ما</h4>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-brand-500 text-sm"></i><span>تهران، بازار چراغ برق، کوچه ملت، پلاک ۴۲</span></div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-phone text-brand-500 text-sm"></i><span>۰۲۱-۹۱۰۰۱۲۳۴ (پاسخگویی ۹ صبح تا ۷ عصر)</span></div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-envelope text-brand-500 text-sm"></i><span>support@yadakyar-demo.com</span></div>
+            </div>
+
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 pt-8 border-t border-slate-900 text-center text-[11px] text-slate-500">
+            <p>تمامی حقوق مادی و معنوی برای پلتفرم تستی «یدک‌یار» محفوظ است. توسعه یافته جهت معرفی به عنوان نمونه کار برتر.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC & STATE MANAGEMENT -->
+    <script>
+        // State management
+        const state = {
+            products: [],
+            categories: [],
+            cart: [],
+            orders: [], // Holds list of active orders (Dynamic!)
+            discountApplied: false,
+            selectedCategory: 'all',
+            searchQuery: '',
+            currentView: 'shop', // Navigation view state: 'shop' or 'admin'
+            checkoutFormTemp: null, // Temporary store for active order values
+            filters: {
+                brand: '',
+                model: '',
+                engine: '',
+                origin: [],
+                maxPrice: 10000000,
+                fastShippingOnly: false
+            }
+        };
+
+        // Static Fitment Finder data map
+        const fitmentData = {
+            irankhodro: {
+                models: [
+                    { value: 'peugeot-206', name: 'پژو ۲۰۶ (تیپ ۲ و ۵)' },
+                    { value: 'pars', name: 'پژو پارس (XU7P / TU5)' },
+                    { value: 'samand', name: 'سمند / دنا (EF7)' }
+                ],
+                engines: [
+                    { value: 'tu5', name: 'موتور TU5 - ۱۶ سوپاپ' },
+                    { value: 'xu7', name: 'موتور XU7 / XU7P' },
+                    { value: 'ef7', name: 'موتور EF7 ملی' }
+                ]
+            },
+            saipa: {
+                models: [
+                    { value: 'pride', name: 'پراید (صبا / ۱۳۱ / ۱۳۲)' },
+                    { value: 'tiba', name: 'تیبا / ساینا / کوییک' },
+                    { value: 'shahin', name: 'شاهین' }
+                ],
+                engines: [
+                    { value: 'm13', name: 'موتور M13 پراید یورو ۴' },
+                    { value: 'm15', name: 'موتور M15 تیبا/کوییک' },
+                    { value: 'm15-turbo', name: 'موتور ۱۵۰۰ سی‌سی توربو شاهین' }
+                ]
+            },
+            toyota: {
+                models: [
+                    { value: 'hilux', name: 'هایلوکس' },
+                    { value: 'corolla', name: 'کرولا' }
+                ],
+                engines: [
+                    { value: '2tr-fe', name: 'موتور 2.7 لیتری 2TR-FE' },
+                    { value: '1zr-fe', name: 'موتور 1.6 لیتری 1ZR-FE' }
+                ]
+            },
+            hyundai: {
+                models: [
+                    { value: 'santafe', name: 'سانتافه' },
+                    { value: 'elantra', name: 'النترا' }
+                ],
+                engines: [
+                    { value: 'theta-ii', name: 'موتور Theta II ۲۴۰۰ سی‌سی' },
+                    { value: 'nu-2000', name: 'موتور Nu ۲۰۰۰ سی‌سی' }
+                ]
+            }
+        };
+
+        // Seed database locally
+        function initDatabase() {
+            state.categories = [
+                { id: 'all', name: 'همه قطعات', icon: 'fa-cubes' },
+                { id: 'engine', name: 'قطعات موتوری', icon: 'fa-gears' },
+                { id: 'brakes', name: 'سیستم ترمز', icon: 'fa-circle-notch' },
+                { id: 'suspension', name: 'کمک‌فنر و تعلیق', icon: 'fa-shuttle-space' },
+                { id: 'electrical', name: 'برق و سنسور', icon: 'fa-bolt' },
+                { id: 'filters', name: 'فیلتر و روغن', icon: 'fa-oil-can' }
+            ];
+
+            // Complex and highly descriptive product catalog with hand-drawn professional responsive SVGs
+            state.products = [
+                {
+                    id: 101,
+                    name: 'شمع سوزنی ایریدیم لیزری NGK',
+                    sku: 'LFR6AIX-11',
+                    category: 'engine',
+                    brand: 'NGK ژاپن',
+                    price: 480000,
+                    rating: 4.8,
+                    compatibility: { brand: 'irankhodro', model: 'peugeot-206', engine: 'tu5' },
+                    origin: 'original',
+                    isFastShipping: true,
+                    specs: { guarantee: '۱۲ ماهه بدون قید و شرط', weight: '۵۰ گرم', material: 'فلز ایریدیم درجه یک', brandOrigin: 'ژاپن' },
+                    svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto text-brand-500" fill="currentColor">
+                        <rect x="45" y="20" width="10" height="40" rx="2" fill="#e2e8f0" />
+                        <rect x="43" y="25" width="14" height="6" fill="#f97316" />
+                        <rect x="43" y="37" width="14" height="6" fill="#f97316" />
+                        <rect x="47" y="60" width="6" height="20" fill="#94a3b8" />
+                        <circle cx="50" cy="82" r="2" fill="#475569" />
+                        <path d="M40 30 L60 30 M40 35 L60 35 M40 40 L60 40" stroke="#cbd5e1" stroke-width="2" />
+                    </svg>`
+                },
+                {
+                    id: 102,
+                    name: 'دیسک ترمز جلو خنک‌شونده Textar',
+                    sku: 'TX-B902',
+                    category: 'brakes',
+                    brand: 'تکستار آلمان',
+                    price: 1850000,
+                    rating: 4.9,
+                    compatibility: { brand: 'irankhodro', model: 'pars', engine: 'tu5' },
+                    origin: 'original',
+                    isFastShipping: true,
+                    specs: { guarantee: '۶ ماه ضمانت تابیدگی دیسک', weight: '۴.۸ کیلوگرم', material: 'چدن آبدیده کربن بالا', brandOrigin: 'آلمان' },
+                    svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto text-brand-500" fill="none" stroke="currentColor" stroke-width="3">
+                        <circle cx="50" cy="50" r="35" stroke="#94a3b8" stroke-dasharray="10 2" />
+                        <circle cx="50" cy="50" r="15" stroke="#e2e8f0" />
+                        <circle cx="50" cy="50" r="5" stroke="#cbd5e1" fill="#cbd5e1" />
+                        <circle cx="38" cy="38" r="2" fill="#fff" />
+                        <circle cx="62" cy="38" r="2" fill="#fff" />
+                        <circle cx="38" cy="62" r="2" fill="#fff" />
+                        <circle cx="62" cy="62" r="2" fill="#fff" />
+                    </svg>`
+                },
+                {
+                    id: 103,
+                    name: 'کمک‌فنر جلو گازی عظام',
+                    sku: 'EZ-SF206',
+                    category: 'suspension',
+                    brand: 'عظام ایران',
+                    price: 950000,
+                    rating: 4.2,
+                    compatibility: { brand: 'irankhodro', model: 'peugeot-206', engine: 'tu5' },
+                    origin: 'premium-aftermarket',
+                    isFastShipping: false,
+                    specs: { guarantee: '۱۲ ماه شرکت عظام', weight: '۳.۲ کیلوگرم', material: 'فولاد فشرده گازی', brandOrigin: 'ایران' },
+                    svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto text-brand-500" fill="currentColor">
+                        <rect x="47" y="10" width="6" height="40" fill="#94a3b8" />
+                        <rect x="42" y="50" width="16" height="35" rx="4" fill="#1e293b" stroke="#475569" stroke-width="2" />
+                        <rect x="38" y="45" width="24" height="5" fill="#f97316" />
+                        <circle cx="50" cy="90" r="6" fill="#94a3b8" />
+                    </svg>`
+                },
+                {
+                    id: 104,
+                    name: 'باتری ۷۴ آمپر اتمی صبا باتری',
+                    sku: 'SABA-74A',
+                    category: 'electrical',
+                    brand: 'صبا باتری',
+                    price: 1250000,
+                    rating: 4.0,
+                    compatibility: { brand: 'saipa', model: 'tiba', engine: 'm15' },
+                    origin: 'premium-aftermarket',
+                    isFastShipping: true,
+                    specs: { guarantee: '۱۵ ماهه شرکتی', weight: '۱۶ کیلوگرم', material: 'کلسیمی خشک', brandOrigin: 'ایران' },
+                    svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto text-brand-500" fill="currentColor">
+                        <rect x="25" y="30" width="50" height="40" rx="4" fill="#334155" />
+                        <rect x="32" y="22" width="10" height="8" fill="#ef4444" />
+                        <rect x="58" y="22" width="10" height="8" fill="#3b82f6" />
+                        <text x="37" y="28" font-size="8" fill="#fff" font-weight="bold">+</text>
+                        <text x="63" y="28" font-size="8" fill="#fff" font-weight="bold">-</text>
+                        <rect x="35" y="45" width="30" height="10" rx="1" fill="#ea580c" />
+                    </svg>`
+                },
+                {
+                    id: 105,
+                    name: 'فیلتر روغن سرکان پژو ۲۰۶ و پارس TU5',
+                    sku: 'SER-206F',
+                    category: 'filters',
+                    brand: 'سرکان ایران',
+                    price: 180000,
+                    rating: 4.6,
+                    compatibility: { brand: 'irankhodro', model: 'peugeot-206', engine: 'tu5' },
+                    origin: 'premium-aftermarket',
+                    isFastShipping: true,
+                    specs: { guarantee: 'اصالت فیزیکی کالا', weight: '۲۰۰ گرم', material: 'سلولز و فیلتر درجه یک کارتریجی', brandOrigin: 'ایران' },
+                    svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto text-brand-500" fill="currentColor">
+                        <rect x="32" y="25" width="36" height="50" rx="3" fill="#f59e0b" />
+                        <rect x="30" y="20" width="40" height="5" fill="#1e293b" />
+                        <path d="M 32 35 H 68 M 32 45 H 68 M 32 55 H 68 M 32 65 H 68" stroke="#78350f" stroke-width="2" />
+                    </svg>`
+                },
+                {
+                    id: 106,
+                    name: 'لنت ترمز عقب جنیون تویوتا هایلوکس',
+                    sku: 'TOY-04465',
+                    category: 'brakes',
+                    brand: 'تویوتا جنیون پارتس',
+                    price: 4950000,
+                    rating: 5.0,
+                    compatibility: { brand: 'toyota', model: 'hilux', engine: '2tr-fe' },
+                    origin: 'original',
+                    isFastShipping: true,
+                    specs: { guarantee: '۱۰۰٪ اورجینال ژاپن', weight: '۱.۸ کیلوگرم', material: 'سرامیک کامپوزیت فوق‌پیشرفته', brandOrigin: 'ژاپن' },
+                    svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto text-brand-500" fill="currentColor">
+                        <path d="M 20 40 C 40 25, 60 25, 80 40 L 75 60 C 58 45, 42 45, 25 60 Z" fill="#475569" stroke="#1e293b" stroke-width="2" />
+                        <rect x="42" y="32" width="16" height="15" fill="#1e293b" />
+                        <circle cx="32" cy="48" r="3" fill="#94a3b8" />
+                        <circle cx="68" cy="48" r="3" fill="#94a3b8" />
+                    </svg>`
+                },
+                {
+                    id: 107,
+                    name: 'لنت ترمز سرامیکی جلو سانتافه الیگ',
+                    sku: 'ELIG-SF81',
+                    category: 'brakes',
+                    brand: 'EliG کره جنوبی',
+                    price: 2950000,
+                    rating: 4.8,
+                    compatibility: { brand: 'hyundai', model: 'santafe', engine: 'theta-ii' },
+                    origin: 'original',
+                    isFastShipping: true,
+                    specs: { guarantee: '۱۲ ماه بدون سوت و داغ کردن', weight: '۲.۱ کیلوگرم', material: 'سرامیک نانو الیگ', brandOrigin: 'ژاپن/کره جنوبی' },
+                    svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto text-brand-500" fill="currentColor">
+                        <rect x="25" y="35" width="50" height="30" rx="6" fill="#0284c7" />
+                        <rect x="15" y="45" width="10" height="10" rx="2" fill="#1e293b" />
+                        <rect x="75" y="45" width="10" height="10" rx="2" fill="#1e293b" />
+                        <circle cx="50" cy="50" r="4" fill="#fff" />
+                    </svg>`
+                },
+                {
+                    id: 108,
+                    name: 'کیت کلاچ کامل با بلبرینگ پراید سکو (Seco)',
+                    sku: 'SECO-PRD',
+                    category: 'engine',
+                    brand: 'SECO کره',
+                    price: 1650000,
+                    rating: 4.5,
+                    compatibility: { brand: 'saipa', model: 'pride', engine: 'm13' },
+                    origin: 'original',
+                    isFastShipping: true,
+                    specs: { guarantee: '۶ ماه ضمانت نرمی کلاچ', weight: '۴.۵ کیلوگرم', material: 'فولاد فشرده و مس کربن', brandOrigin: 'کره جنوبی' },
+                    svg: `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto text-brand-500" fill="none" stroke="currentColor" stroke-width="4">
+                        <circle cx="50" cy="50" r="30" stroke="#f97316" stroke-dasharray="6 3" />
+                        <circle cx="50" cy="50" r="18" stroke="#475569" />
+                        <path d="M 50 10 L 50 25 M 50 90 L 50 75 M 10 50 L 25 50 M 90 50 L 75 50" stroke="#94a3b8" stroke-width="3" />
+                    </svg>`
+                }
+            ];
+
+            // Seed initial order list in panel
+            state.orders = [
+                { id: 'YY-4819', customer: 'علیرضا حسینی', phone: '09121112233', items: 'دیسک ترمز جلو Textar', amount: 1850000, status: 'delivering' },
+                { id: 'YY-3021', customer: 'مهسا رادان', phone: '09194445566', items: 'شمع سوزنی NGK (۴ عدد)', amount: 1920000, status: 'completed' },
+                { id: 'YY-1945', customer: 'کامران امیری', phone: '09356667788', items: 'کمک‌فنر جلو گازی عظام', amount: 950000, status: 'pending' }
+            ];
+        }
+
+        // Toggle Views between Shop and Admin Pane
+        function switchView(viewName) {
+            state.currentView = viewName;
+            const shopContainer = document.getElementById('shop-view-container');
+            const adminContainer = document.getElementById('admin-view-container');
+            const searchContainer = document.getElementById('header-search-container');
+            const cartNavBtn = document.getElementById('cart-nav-btn');
+            const adminNavBtn = document.getElementById('admin-nav-btn');
+
+            if (viewName === 'shop') {
+                shopContainer.classList.remove('hidden');
+                adminContainer.classList.add('hidden');
+                searchContainer.classList.remove('invisible');
+                cartNavBtn.classList.remove('invisible');
+                adminNavBtn.classList.remove('bg-brand-500', 'text-white');
+                renderProducts();
+            } else if (viewName === 'admin') {
+                shopContainer.classList.add('hidden');
+                adminContainer.classList.remove('hidden');
+                searchContainer.classList.add('invisible');
+                cartNavBtn.classList.add('invisible');
+                adminNavBtn.classList.add('bg-brand-500', 'text-white');
+                renderAdminDashboard();
+            }
+        }
+
+        // Render category tabs dynamically
+        function renderCategories() {
+            const container = document.getElementById('categories-container');
+            if(!container) return;
+            container.innerHTML = state.categories.map(cat => {
+                const isActive = state.selectedCategory === cat.id;
+                return `
+                    <button onclick="selectCategory('${cat.id}')" class="flex flex-col items-center justify-center p-5 rounded-2xl border transition-all ${
+                        isActive 
+                            ? 'bg-gradient-to-tr from-brand-600 to-brand-500 border-brand-500 text-white shadow-lg shadow-brand-500/20 scale-105' 
+                            : 'bg-slate-900/40 border-slate-800 text-slate-300 hover:border-slate-700 hover:text-white'
+                    }">
+                        <i class="fa-solid ${cat.icon} text-xl mb-2"></i>
+                        <span class="text-[11px] font-bold">${cat.name}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // Render standard product catalog UI
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            if(!grid) return;
+            
+            // Apply filtering logic based on global state
+            const filtered = state.products.filter(prod => {
+                // Category match
+                if (state.selectedCategory !== 'all' && prod.category !== state.selectedCategory) return false;
+                
+                // Live text search match
+                if (state.searchQuery) {
+                    const q = state.searchQuery.toLowerCase();
+                    const nameMatch = prod.name.toLowerCase().includes(q);
+                    const skuMatch = prod.sku.toLowerCase().includes(q);
+                    const brandMatch = prod.brand.toLowerCase().includes(q);
+                    if (!nameMatch && !skuMatch && !brandMatch) return false;
+                }
+
+                // Fitment matcher (Brand, Model, Engine)
+                if (state.filters.brand && prod.compatibility.brand !== state.filters.brand) return false;
+                if (state.filters.model && prod.compatibility.model !== state.filters.model) return false;
+                if (state.filters.engine && prod.compatibility.engine !== state.filters.engine) return false;
+
+                // Price limit match
+                if (prod.price > state.filters.maxPrice) return false;
+
+                // Quality Origin match
+                if (state.filters.origin.length > 0 && !state.filters.origin.includes(prod.origin)) return false;
+
+                // Fast shipping match
+                if (state.filters.fastShippingOnly && !prod.isFastShipping) return false;
+
+                return true;
+            });
+
+            // Update info labels
+            document.getElementById('visible-products-count').innerText = filtered.length;
+            document.getElementById('total-products-count').innerText = state.products.length;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            // Apply sorting algorithms
+            const sortBy = document.getElementById('sort-select').value;
+            if (sortBy === 'price-asc') {
+                filtered.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'price-desc') {
+                filtered.sort((a, b) => b.price - a.price);
+            } else if (sortBy === 'rating') {
+                filtered.sort((a, b) => b.rating - a.rating);
+            }
+
+            // Render grid with updated high-tech glass card interfaces
+            grid.innerHTML = filtered.map(prod => `
+                <div class="bg-slate-900/40 border border-slate-850 rounded-2xl overflow-hidden shadow-lg hover:shadow-neon-orange hover:border-slate-700 transition-all duration-300 group flex flex-col h-full backdrop-blur-md">
+                    <!-- Image Placeholder Card (Using optimized self-contained SVG vectors) -->
+                    <div class="bg-slate-950/40 p-6 relative flex items-center justify-center border-b border-slate-900">
+                        ${prod.svg}
+                        
+                        <!-- Genuine Part badges -->
+                        <span class="absolute top-3 right-3 text-[9px] font-bold px-2 py-1 rounded-md ${
+                            prod.origin === 'original' 
+                                ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' 
+                                : 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20'
+                        }">
+                            ${prod.origin === 'original' ? 'اصالت اورجینال' : 'وارداتی درجه ۱'}
+                        </span>
+
+                        ${prod.isFastShipping ? `
+                            <span class="absolute top-3 left-3 bg-brand-500/10 text-brand-400 border border-brand-500/20 text-[9px] font-bold px-2 py-1 rounded-md flex items-center gap-1">
+                                <i class="fa-solid fa-bolt"></i> ارسال ۳ساعته
+                            </span>
+                        ` : ''}
+                    </div>
+
+                    <!-- Card Body -->
+                    <div class="p-5 flex-grow flex flex-col justify-between">
+                        <div class="space-y-2">
+                            <span class="text-[9px] text-slate-500 font-mono tracking-widest block uppercase">${prod.sku} | ${prod.brand}</span>
+                            <h3 class="font-bold text-white text-xs group-hover:text-brand-500 transition-colors line-clamp-2">${prod.name}</h3>
+                            
+                            <!-- Rating -->
+                            <div class="flex items-center gap-1 text-amber-400 text-xs">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="text-slate-300 font-bold text-[10px]">${prod.rating}</span>
+                                <span class="text-[9px] text-slate-500">(بیش از ۵۰ نظر مثبت)</span>
+                            </div>
+                        </div>
+
+                        <!-- Price Tag and Actions -->
+                        <div class="pt-5 mt-4 border-t border-slate-900/60 flex items-center justify-between">
+                            <div>
+                                <span class="block text-[9px] text-slate-500">قیمت نهایی:</span>
+                                <span class="text-xs font-black text-white">${formatPrice(prod.price)} <span class="text-[9px] text-slate-400 font-normal">تومان</span></span>
+                            </div>
+
+                            <div class="flex gap-2">
+                                <button onclick="openQuickView(${prod.id})" class="bg-slate-950 border border-slate-800 hover:bg-slate-800 text-slate-300 p-2.5 rounded-xl text-xs transition-colors" title="مشخصات فنی">
+                                    <i class="fa-solid fa-info-circle"></i>
+                                </button>
+                                <button onclick="addToCart(${prod.id})" class="bg-brand-500 hover:bg-brand-600 text-white font-bold px-3 py-2.5 rounded-xl text-xs transition-colors flex items-center gap-1.5">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                    <span>خرید</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render the Admin Dashboard with Live Orders Table
+        function renderAdminDashboard() {
+            // Update stats
+            const totalRevenue = state.orders.reduce((sum, order) => order.status !== 'cancelled' ? sum + order.amount : sum, 0);
+            document.getElementById('admin-stat-revenue').innerText = `${formatPrice(totalRevenue)} تومان`;
+            document.getElementById('admin-stat-orders').innerText = `${state.orders.length} سفارش`;
+            document.getElementById('admin-stat-items').innerText = `${state.products.length} کالا`;
+
+            const tbody = document.getElementById('admin-orders-tbody');
+            if(!tbody) return;
+
+            tbody.innerHTML = state.orders.map(order => {
+                let statusBadge = '';
+                if(order.status === 'pending') {
+                    statusBadge = `<span class="bg-yellow-500/10 text-yellow-500 border border-yellow-500/20 px-2.5 py-1 rounded-md text-[10px] font-bold">در انتظار پرداخت</span>`;
+                } else if(order.status === 'delivering') {
+                    statusBadge = `<span class="bg-blue-500/10 text-blue-500 border border-blue-500/20 px-2.5 py-1 rounded-md text-[10px] font-bold">آماده‌سازی / ارسال</span>`;
+                } else if(order.status === 'completed') {
+                    statusBadge = `<span class="bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 px-2.5 py-1 rounded-md text-[10px] font-bold">تحویل داده شده</span>`;
+                } else {
+                    statusBadge = `<span class="bg-rose-500/10 text-rose-500 border border-rose-500/20 px-2.5 py-1 rounded-md text-[10px] font-bold">لغو شده</span>`;
+                }
+
+                return `
+                    <tr class="hover:bg-slate-900/40 transition-colors">
+                        <td class="py-3.5 pr-2 font-bold text-slate-100 font-mono">${order.id}</td>
+                        <td class="py-3.5">
+                            <span class="block font-bold text-white">${order.customer}</span>
+                            <span class="block text-[10px] text-slate-500 font-mono">${order.phone}</span>
+                        </td>
+                        <td class="py-3.5 text-slate-400 font-medium">${order.items}</td>
+                        <td class="py-3.5 font-bold text-emerald-400">${formatPrice(order.amount)} تومان</td>
+                        <td class="py-3.5">${statusBadge}</td>
+                        <td class="py-3.5 text-center">
+                            <div class="flex items-center justify-center gap-1.5">
+                                <button onclick="changeOrderStatus('${order.id}', 'delivering')" class="bg-slate-800 hover:bg-slate-700 text-blue-400 p-1.5 rounded" title="ارسال قطعه"><i class="fa-solid fa-truck-ramp-box"></i></button>
+                                <button onclick="changeOrderStatus('${order.id}', 'completed')" class="bg-slate-800 hover:bg-slate-700 text-emerald-400 p-1.5 rounded" title="تکمیل نهایی"><i class="fa-solid fa-check-circle"></i></button>
+                                <button onclick="changeOrderStatus('${order.id}', 'cancelled')" class="bg-slate-800 hover:bg-slate-700 text-rose-500 p-1.5 rounded" title="لغو سفارش"><i class="fa-solid fa-ban"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Change Status of placed order in real time
+        function changeOrderStatus(orderId, newStatus) {
+            const order = state.orders.find(o => o.id === orderId);
+            if(order) {
+                order.status = newStatus;
+                renderAdminDashboard();
+                showToast(`وضعیت سفارش ${orderId} تغییر یافت.`);
+            }
+        }
+
+        // Admin quick add product submit
+        function handleAdminAddProduct(event) {
+            event.preventDefault();
+            const name = document.getElementById('admin-p-name').value;
+            const sku = document.getElementById('admin-p-sku').value;
+            const brand = document.getElementById('admin-p-brand').value;
+            const category = document.getElementById('admin-p-cat').value;
+            const price = parseInt(document.getElementById('admin-p-price').value);
+            const compBrand = document.getElementById('admin-p-comp-brand').value;
+            const origin = document.getElementById('admin-p-origin').value;
+
+            // Generate simple placeholder SVG for user's customized input
+            const randomColor = ['#38bdf8', '#fb923c', '#4ade80', '#f472b6', '#a78bfa'][Math.floor(Math.random() * 5)];
+            const customSvg = `<svg viewBox="0 0 100 100" class="w-24 h-24 mx-auto" fill="none" stroke="${randomColor}" stroke-width="4">
+                <circle cx="50" cy="50" r="30" />
+                <path d="M50 20 L50 80 M20 50 L80 50" stroke-width="2" />
+                <rect x="42" y="42" width="16" height="16" fill="${randomColor}" rx="2" />
+            </svg>`;
+
+            const newProduct = {
+                id: Date.now(),
+                name,
+                sku,
+                category,
+                brand,
+                price,
+                rating: 4.5,
+                compatibility: { brand: compBrand, model: '', engine: '' },
+                origin,
+                isFastShipping: true,
+                specs: { guarantee: '۱۲ ماهه شرکت یدک‌یار', weight: '۱.۵ کیلوگرم', material: 'آلیاژ فلزی و ترکیبی', brandOrigin: 'تحت لایسنس بین‌المللی' },
+                svg: customSvg
+            };
+
+            state.products.push(newProduct);
+            event.target.reset();
+            renderAdminDashboard();
+            showToast(`قطعه جدید «${name}» با موفقیت به ویترین مغازه اضافه شد!`);
+        }
+
+        // Dropdown dynamic state change mapping
+        function updateModelOptions() {
+            const brandSelect = document.getElementById('fitment-brand');
+            const modelSelect = document.getElementById('fitment-model');
+            const engineSelect = document.getElementById('fitment-engine');
+
+            const brand = brandSelect.value;
+            modelSelect.innerHTML = '<option value="">انتخاب مدل خودرو...</option>';
+            engineSelect.innerHTML = '<option value="">انتخاب نوع موتور...</option>';
+            engineSelect.disabled = true;
+
+            if (!brand || !fitmentData[brand]) {
+                modelSelect.disabled = true;
+                return;
+            }
+
+            fitmentData[brand].models.forEach(model => {
+                const opt = document.createElement('option');
+                opt.value = model.value;
+                opt.innerText = model.name;
+                modelSelect.appendChild(opt);
+            });
+
+            modelSelect.disabled = false;
+            
+            // Add onchange handler to model select for engine dropdown setup
+            modelSelect.onchange = function() {
+                updateEngineOptions(brand);
+            };
+        }
+
+        function updateEngineOptions(brand) {
+            const engineSelect = document.getElementById('fitment-engine');
+            engineSelect.innerHTML = '<option value="">انتخاب نوع موتور...</option>';
+
+            if (!brand || !fitmentData[brand]) {
+                engineSelect.disabled = true;
+                return;
+            }
+
+            fitmentData[brand].engines.forEach(eng => {
+                const opt = document.createElement('option');
+                opt.value = eng.value;
+                opt.innerText = eng.name;
+                engineSelect.appendChild(opt);
+            });
+
+            engineSelect.disabled = false;
+        }
+
+        // Trigger action to narrow down product database
+        function applyFitmentFilter() {
+            const b = document.getElementById('fitment-brand').value;
+            const m = document.getElementById('fitment-model').value;
+            const e = document.getElementById('fitment-engine').value;
+
+            if (!b) {
+                showToast('لطفاً حداقل شرکت سازنده خودرو را مشخص کنید.');
+                return;
+            }
+
+            state.filters.brand = b;
+            state.filters.model = m;
+            state.filters.engine = e;
+
+            // Generate localized filter descriptions text
+            let label = b.toUpperCase();
+            if (m) label += ` > ${m.toUpperCase()}`;
+            if (e) label += ` > ${e.toUpperCase()}`;
+
+            document.getElementById('active-filter-label').querySelector('span').innerText = label;
+            document.getElementById('filter-badge-row').classList.remove('hidden');
+
+            renderProducts();
+            showToast('فیلتر سازگاری خودرو با موفقیت اعمال شد.');
+        }
+
+        // Handle category selection
+        function selectCategory(catId) {
+            state.selectedCategory = catId;
+            renderCategories();
+            renderProducts();
+        }
+
+        // Dynamic price filter input update handler
+        function updatePriceLabel(val) {
+            state.filters.maxPrice = parseInt(val);
+            document.getElementById('price-max-label').innerText = `تا ${formatPrice(val)} تومان`;
+            filterProducts();
+        }
+
+        // Main filter execution callback
+        function filterProducts() {
+            // Origin check state
+            const checkedOrigins = Array.from(document.querySelectorAll('input[name="origin"]:checked')).map(el => el.value);
+            state.filters.origin = checkedOrigins;
+
+            // Shipping
+            state.filters.fastShippingOnly = document.getElementById('fast-shipping').checked;
+
+            renderProducts();
+        }
+
+        function handleSearch(val) {
+            state.searchQuery = val;
+            renderProducts();
+        }
+
+        function resetFilters() {
+            state.selectedCategory = 'all';
+            state.searchQuery = '';
+            state.filters = {
+                brand: '',
+                model: '',
+                engine: '',
+                origin: [],
+                maxPrice: 10000000,
+                fastShippingOnly: false
+            };
+
+            // Reset UI components
+            document.getElementById('fitment-brand').value = '';
+            document.getElementById('fitment-model').innerHTML = '<option value="">ابتدا شرکت سازنده را انتخاب کنید...</option>';
+            document.getElementById('fitment-model').disabled = true;
+            document.getElementById('fitment-engine').innerHTML = '<option value="">انتخاب نوع موتور...</option>';
+            document.getElementById('fitment-engine').disabled = true;
+
+            document.getElementById('global-search').value = '';
+            document.getElementById('price-range').value = 10000000;
+            document.getElementById('price-max-label').innerText = 'تا ۱۰,۰۰۰,۰۰۰ تومان';
+            document.getElementById('fast-shipping').checked = false;
+
+            document.querySelectorAll('input[name="origin"]').forEach(el => el.checked = false);
+
+            document.getElementById('filter-badge-row').classList.add('hidden');
+
+            renderCategories();
+            renderProducts();
+        }
+
+        // Cart Logic
+        function addToCart(productId) {
+            const product = state.products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = state.cart.find(item => item.product.id === productId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                state.cart.push({ product, quantity: 1 });
+            }
+
+            updateCartUI();
+            showToast(`${product.name} با موفقیت به سبد خرید اضافه شد.`);
+        }
+
+        function changeCartQuantity(productId, delta) {
+            const item = state.cart.find(i => i.product.id === productId);
+            if (!item) return;
+
+            item.quantity += delta;
+            if (item.quantity <= 0) {
+                state.cart = state.cart.filter(i => i.product.id !== productId);
+            }
+
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const countBadge = document.getElementById('cart-count-badge');
+            const totalLabel = document.getElementById('cart-total-price');
+            const emptyMsg = document.getElementById('cart-empty-message');
+
+            const totalCount = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+            countBadge.innerText = totalCount;
+
+            let grandTotal = state.cart.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
+            
+            // Apply promo calculation
+            if (state.discountApplied) {
+                grandTotal = grandTotal * 0.9;
+            }
+
+            totalLabel.innerText = `${formatPrice(grandTotal)} تومان`;
+
+            if (state.cart.length === 0) {
+                container.innerHTML = '';
+                emptyMsg.classList.remove('hidden');
+                return;
+            } else {
+                emptyMsg.classList.add('hidden');
+            }
+
+            container.innerHTML = state.cart.map(item => `
+                <div class="flex items-center gap-4 bg-slate-800/50 p-3 rounded-xl border border-slate-800">
+                    <div class="bg-slate-900 p-2 rounded-lg border border-slate-700 h-16 w-16 flex items-center justify-center">
+                        ${item.product.svg}
+                    </div>
+                    <div class="flex-1 space-y-1">
+                        <span class="text-[10px] text-brand-500 font-bold">${item.product.brand}</span>
+                        <h4 class="text-xs text-white font-bold line-clamp-1">${item.product.name}</h4>
+                        <span class="text-xs font-black text-slate-300">${formatPrice(item.product.price)} تومان</span>
+                    </div>
+                    <div class="flex items-center gap-2 bg-slate-900 px-2.5 py-1.5 rounded-lg border border-slate-700">
+                        <button onclick="changeCartQuantity(${item.product.id}, 1)" class="text-xs text-slate-300 hover:text-white"><i class="fa-solid fa-plus"></i></button>
+                        <span class="text-xs font-bold text-white min-w-4 text-center">${item.quantity}</span>
+                        <button onclick="changeCartQuantity(${item.product.id}, -1)" class="text-xs text-slate-300 hover:text-white"><i class="fa-solid fa-minus"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Toggle cart panel animation
+        function toggleCartDrawer(isOpen) {
+            const drawer = document.getElementById('cart-drawer');
+            if (isOpen) {
+                drawer.classList.remove('hidden');
+            } else {
+                drawer.classList.add('hidden');
+            }
+        }
+
+        // Apply discount promo code logic
+        function applyPromoCode() {
+            const input = document.getElementById('promo-code').value.trim();
+            if (input.toUpperCase() === 'YADAK10') {
+                state.discountApplied = true;
+                document.getElementById('promo-success-msg').classList.remove('hidden');
+                updateCartUI();
+                showToast('تخفیف ۱۰ درصدی با موفقیت اعمال شد!');
+            } else {
+                showToast('کد وارد شده معتبر نیست.');
+            }
+        }
+
+        // Modals management
+        function openQuickView(id) {
+            const prod = state.products.find(p => p.id === id);
+            if (!prod) return;
+
+            const container = document.getElementById('modal-product-detail');
+            container.innerHTML = `
+                <div class="flex flex-col items-center justify-center bg-slate-950/40 p-6 rounded-2xl border border-slate-850">
+                    <div class="w-full">${prod.svg}</div>
+                    <div class="mt-4 text-center">
+                        <span class="text-[10px] font-mono text-slate-500 tracking-wider">${prod.sku}</span>
+                        <h4 class="font-bold text-white text-xs mt-1">${prod.name}</h4>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="bg-slate-950/40 p-4 rounded-xl border border-slate-850 space-y-3">
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-400">کمپانی سازنده قطعه:</span>
+                            <span class="font-bold text-white">${prod.brand}</span>
+                        </div>
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-400">ضمانت‌نامه فنی:</span>
+                            <span class="font-bold text-brand-500">${prod.specs.guarantee}</span>
+                        </div>
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-400">وزن خالص:</span>
+                            <span class="font-bold text-white">${prod.specs.weight}</span>
+                        </div>
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-400">متریال بکار رفته:</span>
+                            <span class="font-bold text-white">${prod.specs.material}</span>
+                        </div>
+                        <div class="flex justify-between text-xs">
+                            <span class="text-slate-400">کشور صاحب برند:</span>
+                            <span class="font-bold text-white">${prod.specs.brandOrigin}</span>
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4 flex items-center justify-between">
+                        <div>
+                            <span class="block text-[9px] text-slate-500">قیمت برای شما:</span>
+                            <span class="text-base font-black text-white">${formatPrice(prod.price)} تومان</span>
+                        </div>
+                        <button onclick="addToCart(${prod.id}); closeQuickViewModal();" class="bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 px-6 rounded-xl text-xs shadow-lg shadow-brand-500/20 transition-colors flex items-center gap-2">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            افزودن به سبد خرید
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('quickview-modal').classList.remove('hidden');
+        }
+
+        // Close functions
+        function closeQuickViewModal() {
+            document.getElementById('quickview-modal').classList.add('hidden');
+        }
+
+        function openCheckoutModal() {
+            if (state.cart.length === 0) {
+                showToast('سبد خرید شما خالی است!');
+                return;
+            }
+            toggleCartDrawer(false);
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        // Capture checkout form details and redirect to Simulated Gateway instead of instantly completing
+        function handleCheckoutSubmit(event) {
+            event.preventDefault();
+            
+            // Gather checkout parameters
+            const name = document.getElementById('checkout-fullname').value;
+            const phone = document.getElementById('checkout-phone').value;
+            const city = document.getElementById('checkout-city').value;
+            const address = document.getElementById('checkout-address').value;
+            const shipping = document.getElementById('checkout-shipping').value;
+
+            // Temp store order state
+            let totalAmount = state.cart.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
+            if (state.discountApplied) totalAmount = totalAmount * 0.9;
+            
+            state.checkoutFormTemp = {
+                name,
+                phone,
+                city,
+                address,
+                shipping,
+                items: state.cart.map(i => `${i.product.name} (${i.quantity} عدد)`).join(', '),
+                amount: totalAmount
+            };
+
+            // Hide checkout modal and show Shaparak simulator
+            closeCheckoutModal();
+            openBankGateway(totalAmount);
+        }
+
+        // BANK GATEWAY FUNCTIONS
+        function openBankGateway(amount) {
+            document.getElementById('gateway-amount').innerText = `${formatPrice(amount)} تومان`;
+            document.getElementById('bank-gateway-container').classList.remove('hidden');
+            refreshCaptcha();
+        }
+
+        function closeBankGateway() {
+            document.getElementById('bank-gateway-container').classList.add('hidden');
+        }
+
+        function formatCardNumber(input) {
+            let value = input.value.replace(/\D/g, '');
+            let formatted = '';
+            for (let i = 0; i < value.length; i++) {
+                if (i > 0 && i % 4 === 0) {
+                    formatted += '-';
+                }
+                formatted += value[i];
+            }
+            input.value = formatted;
+        }
+
+        function refreshCaptcha() {
+            const randomCode = Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('captcha-box').innerText = randomCode;
+        }
+
+        function requestDynamicPin() {
+            showToast('رمز پویا به صورت پیامک آزمایشی ارسال شد: رمز شما [782910] است.');
+            document.getElementById('bank-pin').value = '782910';
+        }
+
+        function cancelGatewayPayment() {
+            closeBankGateway();
+            showToast('پرداخت لغو شد. سفارش ثبت نگردید.');
+        }
+
+        function executeGatewayPayment() {
+            const card = document.getElementById('bank-card').value;
+            const cvv = document.getElementById('bank-cvv').value;
+            const pin = document.getElementById('bank-pin').value;
+            const captchaInput = document.getElementById('bank-captcha').value;
+            const currentCaptcha = document.getElementById('captcha-box').innerText;
+
+            if (card.length < 19) {
+                showToast('لطفاً شماره کارت ۱۶ رقمی را کامل وارد کنید.');
+                return;
+            }
+            if (cvv.length < 3) {
+                showToast('کد CVV2 کارت وارد نشده است.');
+                return;
+            }
+            if (pin.length < 5) {
+                showToast('رمز دوم یا رمز پویا اشتباه است.');
+                return;
+            }
+            if (captchaInput !== currentCaptcha) {
+                showToast('کد امنیتی تصویری نادرست است.');
+                refreshCaptcha();
+                return;
+            }
+
+            // Simulate gateway processing delay
+            showToast('در حال تراکنش با بانک مرکزی، شتاب...');
+            
+            setTimeout(() => {
+                closeBankGateway();
+                
+                const randomId = 'YY-' + Math.floor(1000 + Math.random() * 9000);
+                document.getElementById('success-order-id').innerText = randomId;
+                
+                // Add this new order dynamically to Admin Dashboard Database
+                const liveNewOrder = {
+                    id: randomId,
+                    customer: state.checkoutFormTemp.name,
+                    phone: state.checkoutFormTemp.phone,
+                    items: state.checkoutFormTemp.items,
+                    amount: state.checkoutFormTemp.amount,
+                    status: 'pending' // pending until admin clicks deliver
+                };
+                
+                state.orders.unshift(liveNewOrder); // Add to the top of active list
+
+                // Reset checkout form fields
+                document.getElementById('checkout-fullname').value = '';
+                document.getElementById('checkout-phone').value = '';
+                document.getElementById('checkout-city').value = '';
+                document.getElementById('checkout-address').value = '';
+
+                // Reset shop cart
+                state.cart = [];
+                state.discountApplied = false;
+                document.getElementById('promo-code').value = '';
+                document.getElementById('promo-success-msg').classList.add('hidden');
+                updateCartUI();
+
+                // Open success modal
+                document.getElementById('success-modal').classList.remove('hidden');
+                showToast('خرید نهایی با موفقیت انجام شد!');
+            }, 1500);
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+        }
+
+        // Order tracking simulation modal trigger
+        function openOrderTrackingModal() {
+            document.getElementById('tracking-modal').classList.remove('hidden');
+        }
+
+        function closeOrderTrackingModal() {
+            document.getElementById('tracking-modal').classList.add('hidden');
+            document.getElementById('tracking-result').classList.add('hidden');
+            document.getElementById('track-order-input').value = '';
+        }
+
+        function trackOrder() {
+            const inputVal = document.getElementById('track-order-input').value.trim().toUpperCase();
+            if (!inputVal) {
+                showToast('لطفاً شماره فاکتور خود را بنویسید.');
+                return;
+            }
+            
+            // Check if user entered a custom order present in state
+            const targetOrder = state.orders.find(o => o.id === inputVal || o.id.replace('YY-', '') === inputVal);
+            const resultWidget = document.getElementById('tracking-result');
+            const statusText = document.getElementById('tracking-status-text');
+            const step2Text = document.getElementById('tracking-step-2');
+
+            if (targetOrder) {
+                resultWidget.classList.remove('hidden');
+                if (targetOrder.status === 'pending') {
+                    statusText.innerText = 'تایید سفارش و پرداخت موفق';
+                    step2Text.innerText = 'تایید کارشناس فنی و بسته‌بندی';
+                } else if (targetOrder.status === 'delivering') {
+                    statusText.innerText = 'تحویل به پیک موتوری و حمل هوایی';
+                    step2Text.innerText = 'بسته‌بندی در جریان ارسال به آدرس شما';
+                } else if (targetOrder.status === 'completed') {
+                    statusText.innerText = 'تحویل قطعه نهایی گردید';
+                    step2Text.innerText = 'تحویل داده شده به گیرنده';
+                } else {
+                    statusText.innerText = 'لغو سفارش از انبار';
+                    step2Text.innerText = 'کنسل شده';
+                }
+            } else {
+                // Default fallback tracking representation
+                resultWidget.classList.remove('hidden');
+                statusText.innerText = 'بسته‌بندی و آماده ارسال به باربری';
+                step2Text.innerText = 'تایید کارشناس فنی و بسته‌بندی';
+            }
+        }
+
+        // Chatbot controllers
+        function toggleSupportChat() {
+            const chatWin = document.getElementById('chat-window');
+            const activeIcon = document.getElementById('chat-icon-active');
+            const closeIcon = document.getElementById('chat-icon-close');
+
+            if (chatWin.classList.contains('hidden')) {
+                chatWin.classList.remove('hidden');
+                activeIcon.classList.add('hidden');
+                closeIcon.classList.remove('hidden');
+            } else {
+                chatWin.classList.add('hidden');
+                activeIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            }
+        }
+
+        function handleChatKey(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        function sendChatMessage() {
+            const input = document.getElementById('chat-input');
+            const msgText = input.value.trim();
+            if (!msgText) return;
+
+            const messagesArea = document.getElementById('chat-messages');
+
+            // Render User bubble
+            messagesArea.innerHTML += `
+                <div class="bg-cyan-600 text-white p-3 rounded-2xl rounded-tr-none max-w-[85%] self-end mr-auto text-[11px] leading-relaxed">
+                    ${msgText}
+                </div>
+            `;
+            input.value = '';
+            
+            // Auto scroll to bottom
+            messagesArea.scrollTo({
+                top: messagesArea.scrollHeight,
+                behavior: 'smooth'
+            });
+
+            // Delayed response engine simulation
+            setTimeout(() => {
+                let botReply = 'در حال جستجو در دیتابیس فنی قطعات... لطفاً ۵ دقیقه دیگر تامل بفرمایید تا کارشناسان فنی ما شماره شاسی شما را مستقیماً از روی سوابق کمپانی تایید و همگام‌سازی کنند.';
+                
+                const lowercaseMsg = msgText.toLowerCase();
+                if (lowercaseMsg.includes('لنت') || lowercaseMsg.includes('ترمز')) {
+                    botReply = 'دسته ترمز شامل دیسک‌های خنک شونده آلمانی و لنت‌های اورجینال سرامیکی تویوتا و هیوندای هم‌اکنون با تخفیف ۵ درصدی روی وب‌سایت فعال می‌باشند.';
+                } else if (lowercaseMsg.includes('تخفیف') || lowercaseMsg.includes('کد')) {
+                    botReply = 'بله! شما می‌توانید از کد تخفیف ویژه خرید اول یعنی «YADAK10» در فاکتور نهایی سبد خرید خود استفاده کرده و ۱۰٪ تخفیف دریافت کنید.';
+                } else if (lowercaseMsg.includes('ارسال') || lowercaseMsg.includes('پست')) {
+                    botReply = 'ما ارسال ۳ ساعته فوری برای تهران و ارسال با پست پیشتاز/تیپاکس سراسری برای تمام شهرستان‌ها داریم. تمامی کالاها با بیمه‌نامه معتبر ارسال می‌شوند.';
+                }
+
+                messagesArea.innerHTML += `
+                    <div class="bg-slate-800/80 border border-slate-850 text-slate-200 p-3 rounded-2xl rounded-tr-none max-w-[85%] text-[11px] leading-relaxed">
+                        ${botReply}
+                    </div>
+                `;
+                
+                messagesArea.scrollTo({
+                    top: messagesArea.scrollHeight,
+                    behavior: 'smooth'
+                });
+            }, 1000);
+        }
+
+        // Micro UX Custom Notification (Toast)
+        function showToast(message) {
+            // Remove previous toast container if present
+            const oldToast = document.getElementById('custom-toast');
+            if (oldToast) oldToast.remove();
+
+            const toast = document.createElement('div');
+            toast.id = 'custom-toast';
+            toast.className = 'fixed bottom-6 left-6 z-[120] bg-slate-900 border border-slate-700 text-white font-bold text-xs py-3.5 px-6 rounded-xl shadow-2xl transition-all opacity-0 transform translate-y-2';
+            toast.innerHTML = `<span class="flex items-center gap-2"><i class="fa-solid fa-bell text-brand-500 text-sm"></i> ${message}</span>`;
+            document.body.appendChild(toast);
+
+            // Trigger animation state change
+            setTimeout(() => {
+                toast.classList.remove('opacity-0', 'translate-y-2');
+            }, 50);
+
+            // Timeout clear after 4s
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        function formatPrice(number) {
+            return new Intl.NumberFormat('fa-IR').format(number);
+        }
+
+        // Initialize state on render complete
+        window.onload = function() {
+            initDatabase();
+            renderCategories();
+            renderProducts();
+        };
+    </script>
+</body>
+</html>
